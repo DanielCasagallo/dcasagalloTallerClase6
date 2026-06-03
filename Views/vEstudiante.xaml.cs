@@ -7,7 +7,7 @@ namespace dcasagalloS6.Views;
 public partial class vEstudiante : ContentPage
 {
     // Variales Globales
-    private const string URL = "http://192.168.17.57/ws_estudiante/ws.php";
+    private const string URL = "http://192.168.100.199:8080/ws_estudiante/ws.php";
     private readonly HttpClient cliente = new HttpClient();
     private ObservableCollection<Estudiantes> _estud;
 
@@ -24,5 +24,16 @@ public partial class vEstudiante : ContentPage
     {
         InitializeComponent();
         Get();
+    }
+
+    private void Agregar_Clicked(object sender, EventArgs e)
+    {
+        Navigation.PushAsync(new vAgregarEstudiante());
+    }
+
+    private void ListaEstudiantes_ItemSelected(object sender, SelectedItemChangedEventArgs e)
+    {
+        var objetoEstudiante = (Estudiantes)e.SelectedItem;
+        Navigation.PushAsync(new vActualizarEliminar(objetoEstudiante));
     }
 }

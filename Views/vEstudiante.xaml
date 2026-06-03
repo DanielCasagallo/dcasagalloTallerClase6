@@ -36,7 +36,8 @@
 
         <!-- LISTA -->
         <ListView x:Name="ListaEstudiantes"
-                  SeparatorVisibility="Default">
+                  SeparatorVisibility="Default"
+                  ItemSelected="ListaEstudiantes_ItemSelected">
 
             <ListView.ItemTemplate>
                 <DataTemplate>
@@ -67,6 +68,10 @@
 
         </ListView>
 
+        <Button x:Name="Agregar"
+                Text=" Agregar Estudiante"
+                Clicked="Agregar_Clicked"/>
+        
     </VerticalStackLayout>
 
 </ContentPage>

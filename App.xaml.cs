@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿//using AndroidX.Navigation;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace dcasagalloS6
 {
@@ -11,7 +12,7 @@ namespace dcasagalloS6
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            return new Window(new Views.vEstudiante());
+            return new Window(new NavigationPage(new Views.vEstudiante()));
         }
     }
 }
